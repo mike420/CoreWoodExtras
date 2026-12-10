@@ -55,7 +55,6 @@
     <None Include="Resources\corewood_overlays" Condition="Exists('Resources\corewood_overlays')" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Nexus\README.txt" />
     <Compile Include="Components\Elevator.cs" />
     <Compile Include="Components\ElevatorSwitch.cs" />
     <Compile Include="Components\FishPond.cs" />
@@ -221,10 +220,6 @@ System.IO.File.WriteAllText(ManifestFile, content);
     <Message Text="ManifestFile is @(ManifestFile)" />
     <Message Text="Updating version number in Package\manifest.json" Condition="Exists(@(ManifestFile))" />
     <Exec Command="powershell.exe -ExecutionPolicy Bypass -Command &quot;&amp; { &amp; '$(ProjectDir)UpdateManifest.ps1' -manifestFile '@(ManifestFile)' -versionString '$(PackageVersion)' }&quot;" />
-  </Target>
-  <Target Name="UpdateNexusReadme" AfterTargets="UpdateManifestVersion" Condition=" ('$(Configuration)|$(Platform)' == 'Release|AnyCPU') And ('$(OS)' == 'Windows_NT') ">
-    <Message Text="Updating Nexus\README.txt from Package\README.md" />
-    <Exec Command="powershell.exe -ExecutionPolicy Bypass -Command &quot;&amp; { &amp; '$(ProjectDir)UpdateNexusReadme.ps1' -readmeFile '$(ProjectDir)Package\README.md' -nexusFile '$(ProjectDir)Nexus\README.txt' }&quot;" />
   </Target>
   <Target Name="MakeThunderstorePackage" AfterTargets="UpdateManifestVersion" Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <Error Text="manifest.json not found in Package directory." Condition="!Exists('$(ProjectDir)\Package\manifest.json')" />
